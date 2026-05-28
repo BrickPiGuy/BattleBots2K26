@@ -107,5 +107,5 @@ app/
 
 ## License
 
-No license file is currently included in this repository.
-If you plan to share or distribute this project, add a LICENSE file.
+This project is licensed under the MIT License.
+See [LICENSE](LICENSE) for details.
