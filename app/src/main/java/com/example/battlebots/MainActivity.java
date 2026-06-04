@@ -133,6 +133,8 @@ public class MainActivity extends AppCompatActivity {
                     .append(bot.getWins())
                     .append(" | Losses: ")
                     .append(bot.getLosses())
+                    .append("\nAvatar: ")
+                    .append(bot.getImageUrl())
                     .append("\n\n");
         }
 
