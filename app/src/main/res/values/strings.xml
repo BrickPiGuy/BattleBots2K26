@@ -7,12 +7,12 @@
     <string name="label_health">Health</string>
     <string name="hint_bot_name">e.g. Roborto</string>
     <string name="hint_bot_type">e.g. Tank</string>
-    <string name="hint_power">0-100</string>
-    <string name="hint_health">0-100</string>
+    <string name="hint_power">0–100</string>
+    <string name="hint_health">0–100</string>
     <string name="btn_deploy">Deploy New Bot</string>
     <string name="btn_hangar">View Hangar</string>
     <string name="btn_battle">BATTLE!</string>
     <string name="label_logs">System Logs</string>
-    <string name="output_placeholder">Arena ready...</string>
+    <string name="output_placeholder">Arena ready&#8230;</string>
     <string name="desc_bot_avatar">Bot Avatar</string>
 </resources>

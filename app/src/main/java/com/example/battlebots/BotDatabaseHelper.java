@@ -74,7 +74,7 @@ public class BotDatabaseHelper extends SQLiteOpenHelper {
         if(cursor.moveToFirst())
         {
             do {
-                Bot bot = new Bot(cursor.getType(0),
+                Bot bot = new Bot(cursor.getInt(0),
                         cursor.getString(1),
                         cursor.getString(2),
                         cursor.getInt(3),

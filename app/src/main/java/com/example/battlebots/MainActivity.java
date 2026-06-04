@@ -44,7 +44,7 @@ public class MainActivity extends AppCompatActivity {
         editPower = findViewById(R.id.editPower);
         editHealth = findViewById(R.id.editHealth);
 
-        buttonAdd = findViewById(R.id .buttonAdd);
+        buttonAdd = findViewById(R.id.buttonAdd);
         buttonShow = findViewById(R.id.buttonShow);
         buttonBattle = findViewById(R.id.buttonBattle);
 
@@ -74,7 +74,6 @@ public class MainActivity extends AppCompatActivity {
                 if(bots.size() >= 2)
                 {
                     battle(bots.get(0), bots.get(1));
-                    displayBots();
                 } else{
                     textOutput.setText("Need 2 Bots for Battle!!!");
                 }
@@ -94,25 +93,36 @@ public class MainActivity extends AppCompatActivity {
 
     public void addBotFromForm()
     {
+        String name = editName.getText().toString().trim();
+        String type = editType.getText().toString().trim();
+        String powerStr = editPower.getText().toString().trim();
+        String healthStr = editHealth.getText().toString().trim();
 
-        String name = editName.getText().toString();
-        String type = editType.getText().toString();
-        int power = Integer.parseInt(editPower.getText().toString());
-        int health = Integer.parseInt(editHealth.getText().toString());
+        if (name.isEmpty() || type.isEmpty() || powerStr.isEmpty() || healthStr.isEmpty()) {
+            textOutput.setText("Error: Please fill in all fields!");
+            return;
+        }
 
-        String safeName = name.replace(" ","");
-        String imageURL = "https://robohash.org/" + safeName + ".png";
+        try {
+            int power = Integer.parseInt(powerStr);
+            int health = Integer.parseInt(healthStr);
 
-        //Use the new constructors
-        Bot bot = new Bot(name, type, power, health, imageURL);
-        dbHelper.addBot(bot);
+            String safeName = name.replace(" ", "");
+            String imageURL = "https://robohash.org/" + safeName + ".png";
 
-        textOutput.setText("Bot added!\n\nAvatar URL:\n" + imageURL);
+            //Use the new constructors
+            Bot bot = new Bot(name, type, power, health, imageURL);
+            dbHelper.addBot(bot);
 
-        new ImageLoader(imageBot).execute(imageURL);
+            textOutput.setText("Bot added!\n\nAvatar URL:\n" + imageURL);
 
-        //Maybe clear fields???
-        clearFields();
+            new ImageLoader(imageBot).execute(imageURL);
+
+            //Maybe clear fields???
+            clearFields();
+        } catch (NumberFormatException e) {
+            textOutput.setText("Error: Power and Health must be valid numbers!");
+        }
     }
 
     public void displayBots()
@@ -131,8 +141,9 @@ public class MainActivity extends AppCompatActivity {
                     .append(bot.getHealth())
                     .append(" | Wins: ")
                     .append(bot.getWins())
-                    .append(" | Losses: ")
+                    .append("W - ")
                     .append(bot.getLosses())
+                    .append("L")
                     .append("\nAvatar: ")
                     .append(bot.getImageUrl())
                     .append("\n\n");
@@ -143,16 +154,25 @@ public class MainActivity extends AppCompatActivity {
 
     public void battle(Bot bot1, Bot bot2)
     {
+        StringBuilder result = new StringBuilder();
+        result.append("BATTLE: ").append(bot1.getName()).append(" vs ").append(bot2.getName()).append("\n");
+
         if (bot1.getPower() > bot2.getPower())
         {
             bot1.setWins(bot1.getWins() + 1);
             bot2.setLosses(bot2.getLosses() + 1);
-        } else{
-            bot2.setWins(bot2.getWins() +1);
+            result.append("WINNER: ").append(bot1.getName()).append("!");
+        } else if (bot2.getPower() > bot1.getPower()) {
+            bot2.setWins(bot2.getWins() + 1);
             bot1.setLosses(bot1.getLosses() + 1);
+            result.append("WINNER: ").append(bot2.getName()).append("!");
+        } else {
+            result.append("DRAW! Both bots are equally matched.");
         }
 
         dbHelper.updateBattleRecord(bot1);
         dbHelper.updateBattleRecord(bot2);
+
+        textOutput.setText(result.toString());
     }
 }
