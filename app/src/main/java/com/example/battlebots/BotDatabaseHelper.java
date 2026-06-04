@@ -10,7 +10,7 @@ import java.util.ArrayList;
 
 public class BotDatabaseHelper extends SQLiteOpenHelper {
     private static final String DATABASE_NAME = "battle_bots.db";
-    private static final int DATABASE_VERSION = 1;
+    private static final int DATABASE_VERSION = 2;
     private static final String TABLE_BOTS = "bots";
 
     //Robots characteristics
@@ -21,6 +21,7 @@ public class BotDatabaseHelper extends SQLiteOpenHelper {
     private static final String COL_HEALTH = "health";
     private static final String COL_WINS = "wins";
     private static final String COL_LOSSES = "losses";
+    private static final String COL_IMAGE_URL = "imageUrl";
 
     @Override
     public void onCreate(SQLiteDatabase sqLiteDatabase) {
@@ -30,7 +31,7 @@ public class BotDatabaseHelper extends SQLiteOpenHelper {
                 COL_NAME + " TEXT, " +
                         COL_TYPE + " TEXT, " + COL_POWER + " INTEGER, " +
                         COL_HEALTH + " INTEGER, " + COL_WINS + " INTEGER, " +
-                        COL_LOSSES + " INTEGER)";
+                        COL_LOSSES + " INTEGER, " + COL_IMAGE_URL + " TEXT)";
         sqLiteDatabase.execSQL(createTable);
     }
 
@@ -57,6 +58,7 @@ public class BotDatabaseHelper extends SQLiteOpenHelper {
         values.put(COL_HEALTH, bot.getHealth());
         values.put(COL_WINS, bot.getWins());
         values.put(COL_LOSSES, bot.getLosses());
+        values.put(COL_IMAGE_URL, bot.getImageUrl());
 
         db.insert(TABLE_BOTS, null, values);
         db.close();
@@ -78,7 +80,9 @@ public class BotDatabaseHelper extends SQLiteOpenHelper {
                         cursor.getInt(3),
                         cursor.getInt(4),
                         cursor.getInt(5),
-                        cursor.getInt(6));
+                        cursor.getInt(6),
+                        cursor.getString(7)
+                );
                 bots.add(bot);
             } while (cursor.moveToNext());
         }

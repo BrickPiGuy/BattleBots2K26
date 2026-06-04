@@ -8,9 +8,10 @@ public class Bot {
     private int health;
     private int wins;
     private int losses;
+    private String imageUrl;
 
     public Bot(int id, String name, String type, int power,
-               int health, int wins, int losses)
+               int health, int wins, int losses, String imageUrl)
     {
         this.id = id;
         this.name = name;
@@ -19,9 +20,10 @@ public class Bot {
         this.health = health;
         this.wins = wins;
         this.losses = losses;
+        this.imageUrl = imageUrl;
     }
 
-    public Bot (String name, String type, int power, int health)
+    public Bot (String name, String type, int power, int health, String imageUrl)
     {
         this.name = name;
         this.type = type;
@@ -29,6 +31,7 @@ public class Bot {
         this.health = health;
         this.wins = 0;
         this.losses = 0;
+        this.imageUrl = imageUrl;
     }
 
     public int getId() {
@@ -65,5 +68,9 @@ public class Bot {
 
     public void setLosses(int losses) {
         this.losses = losses;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
     }
 }
