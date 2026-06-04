@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -18,6 +19,7 @@ public class MainActivity extends AppCompatActivity {
     EditText editName, editType, editPower, editHealth;
     Button buttonAdd, buttonShow, buttonBattle;
     TextView textOutput;
+    ImageView imageBot;
 
     //Now for the DB
     BotDatabaseHelper dbHelper;
@@ -47,24 +49,13 @@ public class MainActivity extends AppCompatActivity {
         buttonBattle = findViewById(R.id.buttonBattle);
 
         textOutput = findViewById(R.id.textOutput);
+        imageBot = findViewById(R.id.imageBot);
 
         //For the all event listeners
         buttonAdd.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                String name = editName.getText().toString();
-                String type = editType.getText().toString();
-                int power = Integer.parseInt(editPower.getText().toString());
-                int health = Integer.parseInt(editHealth.getText().toString());
-
-                //Load the bot characteristics
-                Bot bot = new Bot(name, type, power, health);
-                dbHelper.addBot(bot);
-
-                textOutput.setText("Bot Added!");
-
-                //Maybe clear fields???
-                clearFields();
+                addBotFromForm();
             }
         });
 
@@ -99,6 +90,29 @@ public class MainActivity extends AppCompatActivity {
         editPower.setText("");
         editHealth.setText("");
 
+    }
+
+    public void addBotFromForm()
+    {
+
+        String name = editName.getText().toString();
+        String type = editType.getText().toString();
+        int power = Integer.parseInt(editPower.getText().toString());
+        int health = Integer.parseInt(editHealth.getText().toString());
+
+        String safeName = name.replace(" ","");
+        String imageURL = "https://robohash.org/" + safeName + ".png";
+
+        //Use the new constructors
+        Bot bot = new Bot(name, type, power, health, imageURL);
+        dbHelper.addBot(bot);
+
+        textOutput.setText("Bot added!\n\nAvatar URL:\n" + imageURL);
+
+        new ImageLoader(imageBot).execute(imageURL);
+
+        //Maybe clear fields???
+        clearFields();
     }
 
     public void displayBots()
