@@ -116,7 +116,7 @@ public class MainActivity extends AppCompatActivity {
 
             textOutput.setText("Bot added!\n\nAvatar URL:\n" + imageURL);
 
-            new ImageLoader(imageBot).execute(imageURL);
+            ImageLoader.loadImage(imageURL, imageBot);
 
             //Maybe clear fields???
             clearFields();
